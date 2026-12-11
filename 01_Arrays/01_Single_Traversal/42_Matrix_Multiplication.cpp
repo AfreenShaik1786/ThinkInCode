@@ -9,7 +9,9 @@ vector<vector<int>>multiply(vector<vector<int>>&A,vector<vector<int>>&B){
     for(int i=0;i<A.size();i++){
         for(int j=0;j<B[0].size();j++){
             for(int k=0;k<A[0].size();k++){
-                result[i][j]+=A[i][k] * B[k][j];
+                if(A[i][k] !=0 && B[k][j]!=0){
+                   result[i][j]+=A[i][k] * B[k][j];
+                }  
             }
         }
     }
