@@ -3,9 +3,10 @@
 #include<climits>
 using namespace std;
 int SecondLargest(vector<int>&nums){
-    if(nums.empty()){
+    if(nums.size()<2){
         return -1;
     }
+    bool found=false;
     int n=nums.size();
     int largest=nums[0];
     int slargest=INT_MIN;
@@ -13,11 +14,13 @@ int SecondLargest(vector<int>&nums){
         if(nums[i]>largest){
             slargest=largest;
             largest=nums[i];
-        }else if((nums[i]<largest) && (nums[i]>slargest)){
+            found=true;
+        }else if(nums[i]<largest && (!found || nums[i]>slargest)){
             slargest=nums[i];
+            found=true;
         }
     }
-    if(slargest==INT_MIN){
+    if(!found){
         return -1;
     }
     return slargest;
