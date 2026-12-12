@@ -3,6 +3,9 @@
 using namespace std;
 vector<int> wavetraversal(vector<vector<int>>& mat) {
     vector<int> ans;
+    if(mat.empty()){
+        return ans;
+    }
     int top = 0;
     int bottom = mat.size() - 1;
     int left = 0;
